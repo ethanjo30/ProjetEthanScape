@@ -22,7 +22,8 @@ const Navbar = () => {
 
   const navLinks = [
     { path: "/", label: "Accueil" },
-    { path: "/escapes", label: "Nos Escapes" },
+    { path: "/escapes", label: "Nos Escape Game" },
+    { path: "/escape-box", label: "Nos Escape Box" },
     { path: "/reservation", label: "Devis" },
     { path: "/contact", label: "Contact" },
   ];
