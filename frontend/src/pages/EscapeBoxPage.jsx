@@ -1,5 +1,8 @@
-import { Link } from "react-router-dom";
-import { Package, Clock, Users, ShieldCheck } from "lucide-react";
+import { useState } from "react";
+import axios from "axios";
+import { Package, Clock, ShieldCheck, Mail, CheckCircle2 } from "lucide-react";
+
+const BACKEND_URL = "https://projetethanscape.onrender.com";
 
 const boxes = [
   {
@@ -22,12 +25,33 @@ const boxes = [
 ];
 
 const EscapeBoxPage = () => {
+  const [emails, setEmails] = useState({});
+  const [sent, setSent] = useState({});
+  const [error, setError] = useState({});
+
+  const handleNotify = async (boxTitle) => {
+    const email = (emails[boxTitle] || "").trim();
+    if (!email) { setError({ ...error, [boxTitle]: "Entre ton adresse e-mail." }); return; }
+    try {
+      await axios.post(`${BACKEND_URL}/api/contact`, {
+        name: "Liste d'attente Escape Box",
+        email,
+        subject: `Être prévenu du lancement : ${boxTitle}`,
+        message: `Je souhaite être prévenu(e) par e-mail du lancement de ${boxTitle}. Mon adresse : ${email}`,
+      });
+      setSent({ ...sent, [boxTitle]: true });
+      setError({ ...error, [boxTitle]: "" });
+    } catch (e) {
+      setError({ ...error, [boxTitle]: "L'envoi a échoué, réessaie dans un instant." });
+    }
+  };
+
   return (
     <div data-testid="escape-box-page" className="min-h-screen pt-24 pb-16">
       <section className="py-12 bg-gradient-to-b from-slate-900 to-slate-950">
         <div className="max-w-7xl mx-auto px-6">
           <h1 className="text-4xl md:text-6xl font-bold text-white mb-4 font-['Playfair_Display'] text-center">
-            Nos <span className="text-amber-400">Escape Box</span>
+            Nos Escape<br /><span className="text-amber-400">Box</span>
           </h1>
           <p className="text-slate-400 text-center max-w-2xl mx-auto">
             Nos malles escape game à louer pour une soirée, à jouer en
@@ -60,12 +84,30 @@ const EscapeBoxPage = () => {
                 <ShieldCheck size={16} className="mt-0.5 shrink-0" />
                 {box.details}
               </p>
-              <Link
-                to="/contact"
-                className="mt-auto inline-flex justify-center items-center gap-2 bg-amber-400 text-slate-900 px-6 py-3 rounded-full font-semibold hover:bg-amber-300 transition-all"
-              >
-                <Users size={18} /> Être prévenu du lancement
-              </Link>
+              {sent[box.title] ? (
+                <p className="mt-auto flex items-center gap-2 text-emerald-400 font-semibold">
+                  <CheckCircle2 size={20} /> C'est noté ! Tu recevras un e-mail au lancement.
+                </p>
+              ) : (
+                <div className="mt-auto">
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <input
+                      type="email"
+                      placeholder="Ton adresse e-mail"
+                      value={emails[box.title] || ""}
+                      onChange={(e) => setEmails({ ...emails, [box.title]: e.target.value })}
+                      className="flex-1 px-4 py-3 rounded-full bg-slate-900/70 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
+                    />
+                    <button
+                      onClick={() => handleNotify(box.title)}
+                      className="inline-flex justify-center items-center gap-2 bg-amber-400 text-slate-900 px-5 py-3 rounded-full font-semibold hover:bg-amber-300 transition-all whitespace-nowrap"
+                    >
+                      <Mail size={18} /> Être prévenu
+                    </button>
+                  </div>
+                  {error[box.title] && <p className="text-red-400 text-sm mt-2">{error[box.title]}</p>}
+                </div>
+              )}
             </div>
           ))}
         </div>
