@@ -57,7 +57,7 @@ const EscapesPage = () => {
       <section className="py-12 bg-gradient-to-b from-slate-900 to-slate-950">
         <div className="max-w-7xl mx-auto px-6">
           <h1 className="text-4xl md:text-6xl font-bold text-white mb-4 font-['Playfair_Display'] text-center">
-            Nos <span className="text-amber-400">Escapes</span>
+            Nos <span className="text-amber-400">Escape Game</span>
           </h1>
           <p className="text-slate-400 text-center max-w-2xl mx-auto">
             Explorez nos différents thèmes et trouvez l'aventure qui vous correspond. 
