@@ -41,7 +41,7 @@ const Footer = () => {
                   data-testid="footer-link-escapes"
                   className="text-slate-400 hover:text-amber-400 transition-colors text-sm"
                 >
-                  Nos Escapes
+                  Nos Escape Game
                 </Link>
               </li>
               <li>
