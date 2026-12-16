@@ -7,6 +7,7 @@ import { AuthProvider } from "./contexts/AuthContext";
 // Pages
 import HomePage from "./pages/HomePage";
 import EscapesPage from "./pages/EscapesPage";
+import EscapeBoxPage from "./pages/EscapeBoxPage";
 import BookingPage from "./pages/BookingPage";
 import ContactPage from "./pages/ContactPage";
 import RGPDPage from "./pages/RGPDPage";
@@ -26,6 +27,7 @@ function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/escapes" element={<EscapesPage />} />
+              <Route path="/escape-box" element={<EscapeBoxPage />} />
               <Route path="/reservation" element={<BookingPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/rgpd" element={<RGPDPage />} />
