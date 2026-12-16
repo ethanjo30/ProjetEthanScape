@@ -176,6 +176,31 @@ const API = `${BACKEND_URL}/api`;
           </div>
         </section>
 
+        {/* Escape Box */}
+        <section className="py-24 bg-slate-950">
+          <div className="max-w-4xl mx-auto px-6 text-center">
+            <span className="inline-block px-3 py-1 rounded-full bg-amber-400/10 text-amber-400 text-xs font-semibold mb-5">
+              À venir — début 2027
+            </span>
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 font-['Playfair_Display']">
+              La Malle du <span className="text-amber-400">Docteur Rauch</span>
+            </h2>
+            <p className="text-slate-400 max-w-xl mx-auto mb-4">
+              Notre escape box clé en main à louer pour une soirée, à jouer en
+              autonomie chez vous. Énigmes et surprises à ouvrir en équipe !
+            </p>
+            <p className="text-amber-400 font-semibold mb-8">
+              69 € la soirée pour les 5 premières locations, puis 89 €
+            </p>
+            <Link
+              to="/escape-box"
+              className="inline-flex items-center gap-2 bg-amber-400 text-slate-900 px-8 py-3 rounded-full font-semibold hover:bg-amber-300 transition-all"
+            >
+              Découvrir nos Escape Box
+            </Link>
+          </div>
+        </section>
+
         {/* Pricing Preview */}
         <section className="py-24 bg-slate-950">
           <div className="max-w-7xl mx-auto px-6">
