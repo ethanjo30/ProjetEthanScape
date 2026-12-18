@@ -111,6 +111,68 @@ const API = `${BACKEND_URL}/api`;
           </div>
         </section>
 
+        {/* Nos deux formules */}
+        <section className="py-24 bg-slate-950">
+          <div className="max-w-7xl mx-auto px-6">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 font-['Playfair_Display']">
+                Nos deux <span className="text-amber-400">formules</span>
+              </h2>
+              <p className="text-slate-400 max-w-xl mx-auto">
+                Choisissez votre aventure, on s'occupe du reste.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-8">
+              <SpotlightCard className="p-8 rounded-2xl bg-slate-900/30 border border-slate-800 hover:border-amber-400/30 transition-all">
+                <span className="inline-block px-3 py-1 rounded-full bg-amber-400/10 text-amber-400 text-xs font-semibold mb-5">
+                  Avec animateur
+                </span>
+                <h3 className="text-2xl md:text-3xl font-bold text-white mb-4 font-['Playfair_Display']">
+                  Nos Escape <span className="text-amber-400">Game</span>
+                </h3>
+                <p className="text-slate-400 leading-relaxed mb-4">
+                  L'escape game mobile qui s'installe chez vous, en entreprise ou
+                  dans votre lieu d'événement. Thèmes personnalisables, de 30
+                  minutes à 1h30.
+                </p>
+                <p className="text-amber-400 font-semibold mb-8">4 à 39 joueurs</p>
+                <Link
+                  to="/escapes"
+                  className="inline-flex items-center gap-2 bg-amber-400 text-slate-900 px-8 py-3 rounded-full font-semibold hover:bg-amber-300 transition-all"
+                >
+                  Découvrir nos thèmes
+                  <ArrowRight size={18} />
+                </Link>
+              </SpotlightCard>
+
+              <SpotlightCard className="p-8 rounded-2xl bg-slate-900/30 border border-amber-400/30 hover:border-amber-400/50 transition-all">
+                <span className="inline-block px-3 py-1 rounded-full bg-amber-400/10 text-amber-400 text-xs font-semibold mb-5">
+                  À venir — début 2027
+                </span>
+                <h3 className="text-2xl md:text-3xl font-bold text-white mb-4 font-['Playfair_Display']">
+                  Nos Escape <span className="text-amber-400">Box</span>
+                </h3>
+                <p className="text-slate-400 leading-relaxed mb-4">
+                  Nos malles escape game à louer pour une soirée, à jouer en
+                  autonomie où vous voulez. La Malle du Docteur Rauch arrive,
+                  l'Escape Box Apéro est en fabrication.
+                </p>
+                <p className="text-amber-400 font-semibold mb-8">
+                  69 € la soirée pour les 5 premières locations, puis 89 €
+                </p>
+                <Link
+                  to="/escape-box"
+                  className="inline-flex items-center gap-2 bg-amber-400 text-slate-900 px-8 py-3 rounded-full font-semibold hover:bg-amber-300 transition-all"
+                >
+                  Découvrir nos Escape Box
+                  <ArrowRight size={18} />
+                </Link>
+              </SpotlightCard>
+            </div>
+          </div>
+        </section>
+
         {/* Features Section */}
         <section className="py-24 bg-slate-950">
           <div className="max-w-7xl mx-auto px-6">
