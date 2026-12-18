@@ -46,6 +46,15 @@ const Footer = () => {
               </li>
               <li>
                 <Link 
+                  to="/escape-box" 
+                  data-testid="footer-link-escape-box"
+                  className="text-slate-400 hover:text-amber-400 transition-colors text-sm"
+                >
+                  Nos Escape Box
+                </Link>
+              </li>
+              <li>
+                <Link 
                   to="/reservation" 
                   data-testid="footer-link-reservation"
                   className="text-slate-400 hover:text-amber-400 transition-colors text-sm"
